@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hero">
+        <div class="overlay"></div>
+        <header>
+            <div class="logo">NETFLIX</div>
+            <div class="nav-buttons">
+                <div class="lang-wrapper">
+                    <svg viewBox="0 0 16 16" class="lang-icon" fill="white" height="16" width="16"><path d="M10.7668 5.33333L10.5038 5.99715L9.33974 8.9355L8.76866 10.377L7.33333 14H9.10751L9.83505 12.0326H13.4217L14.162 14H16L12.5665 5.33333H10.8278H10.7668ZM10.6186 9.93274L11.6047 7.28926L12.636 9.93274H10.6186ZM6 2.66667H4V13H6V2.66667ZM11.3333 1.33333V3.33333H2.66667V1.33333H11.3333Z"></path></svg>
+                    <select class="lang-select" aria-label="Language selection">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+                <button class="sign-in-btn" onclick="openSignInModal()">Sign In</button>
+            </div>
+        </header>
+
+        <div class="hero-content">
+            <h1>Unlimited movies, TV shows and more</h1>
+            <h3>Watch anywhere. Cancel anytime.</h3>
+            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+            
+            <form class="email-form" onsubmit="handleGetStarted(event)">
+                <div class="input-wrapper">
+                    <input type="email" id="hero-email" placeholder=" " required>
+                    <label for="hero-email">Email address</label>
+                </div>
+                <button type="submit" class="get-started-btn">Get Started <span class="chevron">></span></button>
+            </form>
+        </div>
+    </div>
+
+    <section class="story-card">
+        <div class="story-content">
+            <h2>Enjoy on your TV</h2>
+            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="story-img">
+            <div class="tv-mockup">
+                <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" alt="TV" class="tv-frame">
+                <video autoplay playsinline muted loop class="tv-video">
+                    <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-in-0819.m4v" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Adding second story card for better graphics -->
+    <section class="story-card reverse">
+        <div class="story-img">
+            <div class="mobile-mockup">
+                <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" alt="Mobile" class="mobile-frame">
+                <div class="download-card">
+                    <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/boxshot.png" alt="Stranger Things" class="movie-poster">
+                    <div class="download-text">
+                        <h4>Stranger Things</h4>
+                        <p>Downloading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="story-content pl-50">
+            <h2>Download your shows to watch offline</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <ul class="faq-list">
+            <li>
+                <div class="faq-question">What is Netflix? <span class="plus-icon">+</span></div>
+                <div class="faq-answer">Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more.<br><br>You can watch as much as you want, whenever you want, without a single ad – all for one low monthly price. There's always something new to discover, and new TV shows and movies are added every week!</div>
+            </li>
+            <li>
+                <div class="faq-question">How much does Netflix cost? <span class="plus-icon">+</span></div>
+                <div class="faq-answer">Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.</div>
+            </li>
+            <li>
+                <div class="faq-question">Where can I watch? <span class="plus-icon">+</span></div>
+                <div class="faq-answer">Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.</div>
+            </li>
+        </ul>
+        <p class="ready-text">Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="email-form" onsubmit="handleGetStarted(event)">
+            <div class="input-wrapper">
+                <input type="email" id="footer-email" placeholder=" " required>
+                <label for="footer-email">Email address</label>
+            </div>
+            <button type="submit" class="get-started-btn">Get Started <span class="chevron">></span></button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Questions? Call <a href="#">000-800-919-1694</a></p>
+        <div class="footer-links">
+            <a href="#" onclick="showToast('Navigating to FAQ')">FAQ</a>
+            <a href="#" onclick="showToast('Help Centre')">Help Centre</a>
+            <a href="#" onclick="showToast('Account')">Account</a>
+            <a href="#" onclick="showToast('Media Centre')">Media Centre</a>
+            <a href="#" onclick="showToast('Investor Relations')">Investor Relations</a>
+            <a href="#" onclick="showToast('Jobs')">Jobs</a>
+            <a href="#" onclick="showToast('Ways to Watch')">Ways to Watch</a>
+            <a href="#" onclick="showToast('Terms of Use')">Terms of Use</a>
+            <a href="#" onclick="showToast('Privacy')">Privacy</a>
+            <a href="#" onclick="showToast('Cookie Preferences')">Cookie Preferences</a>
+            <a href="#" onclick="showToast('Corporate Information')">Corporate Information</a>
+            <a href="#" onclick="showToast('Contact Us')">Contact Us</a>
+            <a href="#" onclick="showToast('Speed Test')">Speed Test</a>
+            <a href="#" onclick="showToast('Legal Notices')">Legal Notices</a>
+            <a href="#" onclick="showToast('Only on Netflix')">Only on Netflix</a>
+        </div>
+        <p class="country">Netflix India</p>
+    </footer>
+
+    <!-- Sign In Modal -->
+    <div id="signInModal" class="modal">
+        <div class="modal-content dark">
+            <span class="close-btn" onclick="closeSignInModal()">&times;</span>
+            <h2>Sign In</h2>
+            <form onsubmit="handleSignIn(event)">
+                <input type="email" placeholder="Email or phone number" required class="modal-input">
+                <input type="password" placeholder="Password" required class="modal-input">
+                <button type="submit" class="signin-submit-btn">Sign In</button>
+                <div class="form-help">
+                    <label><input type="checkbox" checked> Remember me</label>
+                    <a href="#" onclick="showToast('Help is on the way!')">Need help?</a>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <p>New to Netflix? <a href="#" onclick="closeSignInModal()">Sign up now.</a></p>
+                <p class="recaptcha-text">This page is protected by Google reCAPTCHA to ensure you're not a bot. <a href="#">Learn more.</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action completed!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
